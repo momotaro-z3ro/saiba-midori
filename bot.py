@@ -18,20 +18,38 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 # ===== トリガーと返信の対応表 =====
 MIDORI_LINES = [
-    "## Midori – Japanese Lines\n\n### Title\nブルーアーカイブ。",
-    "## Midori – Japanese Lines\n\n### Gachaget\n最高のプレイで先生をお手伝いしますね。",
-    "## Midori – Japanese Lines\n\n### Cafe_monolog_1\nへえ……\nこのゲーム、\n面白い。",
-    "## Midori – Japanese Lines\n\n### Cafe_monolog_2\nうーん、あのゲームの\n続編が出たらしいけど……\nよし！アルバイトしよう！",
-    "## Midori – Japanese Lines\n\n### Cafe_monolog_3\nもう少し大人に\nなったら……\n髪を伸ばして\nみようかな。",
-    "## Midori – Japanese Lines\n\n### Cafe_Act_1\nお願いだから\n……出て……\n出て……出た！",
-    "## Midori – Japanese Lines\n\n### Cafe_Act_2\nよし。\nこのままいけば\n……クリア！",
-    "## Midori – Japanese Lines\n\n### LogIn_1\nようこそ、先生。\n今日もよろしくお願いします。",
-    "## Midori – Japanese Lines\n\n### LogIn_2\nベストを尽くします。\n先生と私の今日が、\n意味のある一日になるように。",
-    "## Midori – Japanese Lines\n\n### Lobby_1\nゲーム開発部の\n子たちが心配ですね。\n\n私は先生と一緒に\nいるから……いいですけど。",
-    "## Midori – Japanese Lines\n\n### Lobby_2\nあっ、先生もうちの\nゲームやってみたんですよね？\nどこが一番面白かったですか？",
-    "## Midori – Japanese Lines\n\n### Lobby_3\nもっと美しいものを\n描きたいです。そのためには……\nたくさんの経験が必要です。\n\n先生も、手伝ってくれますか？",
-    "## Midori – Japanese Lines\n\n### Lobby_4\n私は絵を描く時、\n「萌え」だけではなく\n「愛おしさ」も込めたいです。",
+    "ブルーアーカイブ。"
+
+"最高のプレイで先生をお手伝いしますね。"
+
+"へえ……\nこのゲーム、\n面白い。"
+
+"うーん、あのゲームの\n続編が出たらしいけど……\nよし！アルバイトしよう！"
+
+"もう少し大人に\nなったら……\n髪を伸ばして\nみようかな。"
+
+"お願いだから\n……出て……\n出て……出た！"
+
+"よし。\nこのままいけば\n……クリア！"
+
+"ようこそ、先生。\n今日もよろしくお願いします。"
+
+"ベストを尽くします。\n先生と私の今日が、\n意味のある一日になるように。"
+
+"ゲーム開発部の\n子たちが心配ですね。"
+
+"私は先生と一緒に\nいるから……いいですけど。"
+
+"あっ、先生もうちの\nゲームやってみたんですよね？\nどこが一番面白かったですか？"
+
+"もっと美しいものを\n描きたいです。そのためには……\nたくさんの経験が必要です。"
+
+"先生も、手伝ってくれますか？"
+
+"私は絵を描く時、\n「萌え」だけではなく\n「愛おしさ」も込めたいです。"
+
 ]
+   
 
 TRIGGER_REPLY_MAP = {
     ("midori", "ミドリ"): MIDORI_LINES,
@@ -53,24 +71,16 @@ async def on_ready():
     print("Bot is ONLINE")
     print("================================")
 
-@bot.tree.command(name="reply", description="キーワードに反応して返答します")
-@app_commands.describe(text="トリガーとなる文章")
-async def reply_command(interaction: discord.Interaction, text: str):
-    for triggers, replies in TRIGGER_REPLY_MAP.items():
-        if any(word in text for word in triggers):
-            reply = random.choice(replies)
-            await interaction.response.send_message(reply)
-            return
-    await interaction.response.send_message("該当するトリガーがありません。")
 
-@bot.tree.command(name="midori", description="ミドリの台詞をランダムに表示します")
+
+@bot.tree.command(name="midori", description="ミドリがしゃべるよ！")
 async def midori_command(interaction: discord.Interaction):
     line = random.choice(MIDORI_LINES)
     await interaction.response.send_message(line)
 
 
 # ヘルプ
-@bot.tree.command(name="help", description="ヘルプを表示します")
+@bot.tree.command(name="help", description="先生を助けます！")
 async def help_command(interaction: discord.Interaction):
     trigger_list = sorted({word for triggers in TRIGGER_REPLY_MAP for word in triggers})
     trigger_text = " / ".join(trigger_list)
